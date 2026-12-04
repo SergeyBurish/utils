@@ -28,6 +28,7 @@ String isolCreateOutputFile(String createOutputJson) {
   final Map<int, LmColumn> columnsFD1 = createOutputDto.columnsFD1;
   final Map<int, LmColumn> columnsFD2 = createOutputDto.columnsFD2;
   final Map<int, LmColumn> columnsED = createOutputDto.columnsED;
+  final Map<int, LmColumn> columnsPN = createOutputDto.columnsPN;
   final CreateOutputStrings strings = createOutputDto.createOutputStrings;
 
   final LamodaEntity lamodaEntity = lamodaEntityDto.toLamodaEntity();
@@ -63,6 +64,7 @@ String isolCreateOutputFile(String createOutputJson) {
     final Sheet sheetBT = getFirstNamedSheet(excel, strings.basicTariffs);
     final Sheet sheetFD = excel[fromDate];
     final Sheet sheetED = excel[strings.employeeDetails];
+    final Sheet sheetPN = excel[strings.penalties];
 
     fillOutTariffsSheet(
       sheet: sheetBT,
@@ -89,6 +91,12 @@ String isolCreateOutputFile(String createOutputJson) {
       lamodaEmployees,
       columnsED,
       strings.notFilledIn,
+    );
+
+    _fillOutSheetPenalties(
+      sheet: sheetPN, 
+      lamodaPenalties: lamodaEntity.lamodaPenalties,
+      columns: columnsPN,
     );
 
     final List<int>? bytes = excel.encode();
@@ -569,20 +577,31 @@ String _accruedPerShiftFormula({
   return list.join('+');
 }
 
-// double? _getPenalty(ShiftTime shiftTime, String login, LamodaPenalties lamodaPenalties) {
-//   final WorkerPenalties? workerPenalties = lamodaPenalties[shiftTime];
-//   if (workerPenalties == null) return null;
-
-//   final Penalties? penalties = workerPenalties[login];
-//   if (penalties == null) return null;
-
-//   double penalty = 0;
-//   for (final AmountPrice amountPrice in penalties.values) {
-//     penalty += amountPrice.amount * (amountPrice.price ?? 0);
-//   }
-
-//   return penalty > 0 ? penalty : null;
-// }
-
 bool _isSameDay(DateTime a, DateTime b) => 
   a.year == b.year && a.month == b.month && a.day == b.day;
+
+void _fillOutSheetPenalties({
+  required Sheet sheet,
+  required LamodaPenalties lamodaPenalties,
+  required Map<int, LmColumn> columns,
+}){
+  // примерно
+  sheet.setColumnWidth(oPnDate, 35);
+  sheet.setColumnWidth(oPnLogin, 25);
+  sheet.setColumnWidth(oPnType, 25);
+  sheet.setColumnWidth(oPnCost, 25);
+  sheet.setColumnWidth(oPnTotal, 20);
+  sheet.setColumnWidth(oPnWithheld, 20);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: oPnHeaderRow), 
+      TextCellValue(el.value.name),
+      cellStyle: CellStyle(
+        textWrapping: TextWrapping.WrapText,
+      ),
+    );
+  }
+}

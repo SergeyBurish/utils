@@ -170,3 +170,28 @@ final Map<int, LmColumn> columnsED = <int, LmColumn>{
     bgColor: blue01,
   ),
 };
+
+// SheetPenalties (out)
+final Map<int, LmColumn> columnsPN = <int, LmColumn>{
+  oPnDate: LmColumn(
+    name: 'date_of_violation'.tr(),
+  ),
+  oPnLogin: LmColumn(
+    name: 'login_violator'.tr(),
+  ),
+  oPnType: LmColumn(
+    name: 'type_of_violation'.tr(),
+  ),
+  oPnQuantity: LmColumn(
+    name: 'quantity'.tr(),
+  ),
+  oPnCost: LmColumn(
+    name: 'cost_of_violation'.tr(),
+  ),
+  oPnTotal: LmColumn(
+    name: 'total_amount'.tr(),
+  ),
+  oPnWithheld: LmColumn(
+    name: 'withheld'.tr(),
+  ),
+};

@@ -12,6 +12,7 @@ class CreateOutputStrings extends CreateTariffsStrings {
   final String night;
   final String basicTariffs;
   final String employeeDetails;
+  final String penalties;
   final String notFilledIn;
 
   CreateOutputStrings({
@@ -21,28 +22,20 @@ class CreateOutputStrings extends CreateTariffsStrings {
     required this.night,
     required this.basicTariffs,
     required this.employeeDetails,
-    required String tariffs,
-    required String coeffWages,
-    required String coeffWages2months,
-    required String tariffStartDate,
-    required String processEng,
-    required String cost1service,
-    required String tariffWages,
-    required String tariffWages2months,
-    required String shouldBeDateHere,
+    required this.penalties,
     required this.notFilledIn,
-  }) : super(
-    tariffs: tariffs,
-    coeffWages: coeffWages,
-    coeffWages2months: coeffWages2months,
-    tariffStartDate: tariffStartDate,
-    processEng: processEng,
-    cost1service: cost1service,
-    tariffWages: tariffWages,
-    tariffWages2months: tariffWages2months,
-    shouldBeDateHere: shouldBeDateHere,
-  );
+    required super.tariffs,
+    required super.coeffWages,
+    required super.coeffWages2months,
+    required super.tariffStartDate,
+    required super.processEng,
+    required super.cost1service,
+    required super.tariffWages,
+    required super.tariffWages2months,
+    required super.shouldBeDateHere,
+  });
 
   factory CreateOutputStrings.fromJson(Map<String, dynamic> json) => _$CreateOutputStringsFromJson(json);
+  @override
   Map<String, dynamic> toJson() => _$CreateOutputStringsToJson(this);
 }

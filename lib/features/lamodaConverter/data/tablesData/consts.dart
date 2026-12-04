@@ -102,12 +102,26 @@ const int mistAamount = 12;
 const int mistStartRow = 1;
 
 
-// -- penalties sheet
+// -- (in) penalties sheet
 // - columns
-const int penDescription = 1;
-const int penPrice = 2;
+const int iPnDescription = 1;
+const int iPnPrice = 2;
 // - rows
-const int penStartRow = 0;
+const int iPnStartRow = 0;
+
+
+// -- (out) penalties sheet
+// - columns
+const int oPnDate = 0;
+const int oPnLogin = 1;
+const int oPnType = 2;
+const int oPnQuantity = 3;
+const int oPnCost = 4;
+const int oPnTotal = 5;
+const int oPnWithheld = 6;
+// - rows
+const int oPnHeaderRow = 0;
+const int oPnStartRow = 1;
 
 
 const String dateFormat = 'dd/MM/yy';

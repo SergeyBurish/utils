@@ -51,6 +51,7 @@ class LamodaRepositoryImp implements LamodaRepository {
       columnsFD1: columnsFD1,
       columnsFD2: columnsFD2,
       columnsED: columnsED,
+      columnsPN: columnsPN,
       createOutputStrings: CreateOutputStrings(
         from: 'from'.tr(),
         bid: 'bid'.tr(),
@@ -58,6 +59,8 @@ class LamodaRepositoryImp implements LamodaRepository {
         night: 'night'.tr(),
         basicTariffs: 'basic_tariffs'.tr(),
         employeeDetails: 'employee_details'.tr(),
+        penalties: 'penalties'.tr(),
+        notFilledIn: 'not_filled_in'.tr(),
         tariffs: 'tariffs'.tr(),
         coeffWages: 'coeff_wages'.tr(),
         coeffWages2months: 'coeff_wages_2_months'.tr(),
@@ -67,7 +70,6 @@ class LamodaRepositoryImp implements LamodaRepository {
         tariffWages: 'tariff_for_wages'.tr(),
         tariffWages2months: 'tariff_for_wages_2_months'.tr(),
         shouldBeDateHere: 'should_be_date_here'.tr(),
-        notFilledIn: 'not_filled_in'.tr(),
       ),
     );
 

@@ -82,6 +82,16 @@
   "tariff_for_wages": "Тариф для расчета ЗП",
   "tariff_for_wages_2_months": "Тариф для расчёта ЗП <2х месяцев",
 
+  "@_____________________PENALTIES_SHEET_____________________": {},
+  "penalties": "Шртрафы",
+  "date_of_violation": "Дата выявления нарушения",
+  "login_violator": "Login (нарушитель)",
+  "type_of_violation": "Вид нарушения",
+  "quantity": "Кол-во",
+  "cost_of_violation": "стоимость нарушения",
+  "total_amount": "итого сумма",
+  "withheld": "удержано",
+
   "@_____________________ERRORS_____________________": {},
   "error_occurred": "Произошла ошибка",
   "tariffs_error": "Ошибка тарифов",

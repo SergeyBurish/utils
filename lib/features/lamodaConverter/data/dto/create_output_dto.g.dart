@@ -32,6 +32,10 @@ CreateOutputDto _$CreateOutputDtoFromJson(
     (k, e) =>
         MapEntry(int.parse(k), LmColumn.fromJson(e as Map<String, dynamic>)),
   ),
+  columnsPN: (json['columnsPN'] as Map<String, dynamic>).map(
+    (k, e) =>
+        MapEntry(int.parse(k), LmColumn.fromJson(e as Map<String, dynamic>)),
+  ),
   createOutputStrings: CreateOutputStrings.fromJson(
     json['createOutputStrings'] as Map<String, dynamic>,
   ),
@@ -47,5 +51,6 @@ Map<String, dynamic> _$CreateOutputDtoToJson(
   'columnsFD1': instance.columnsFD1.map((k, e) => MapEntry(k.toString(), e)),
   'columnsFD2': instance.columnsFD2.map((k, e) => MapEntry(k.toString(), e)),
   'columnsED': instance.columnsED.map((k, e) => MapEntry(k.toString(), e)),
+  'columnsPN': instance.columnsPN.map((k, e) => MapEntry(k.toString(), e)),
   'createOutputStrings': instance.createOutputStrings,
 };

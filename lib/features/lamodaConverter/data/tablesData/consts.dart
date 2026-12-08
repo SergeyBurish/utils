@@ -31,9 +31,10 @@ const int fFullName = 2;
 const int fLogin = 3;
 const int fStatus = 4;
 const int fStartDateColumn = 5;
-const int fFixed4000Until = 6;
-const int fIncreasedRate = 7;
-const int fStartWorks = 8;
+const int fSmzOrGph = 6;
+const int fFixed4000Until = 7;
+const int fIncreasedRate = 8;
+const int fStartWorks = 9;
 // offsets after workNames
 const int fTotalNumberPeeps = 0;
 const int fPeepsWithoutNtt = 1;
@@ -67,7 +68,8 @@ const int edLogin = 0;
 const int edFullName = 1;
 const int edStatus = 2;
 const int edStartDateOfWork = 3;
-const int edNotFilledIn = 4;
+const int edSmzOrGph = 4;
+const int edNotFilledIn = 5;
 // - rows
 const int edHeaderRow = 0;
 const int edStartRow = 1;

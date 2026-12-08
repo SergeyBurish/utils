@@ -30,6 +30,11 @@ final Map<int, LmColumn> columnsFD1 = <int, LmColumn>{
     name: 'start_date_of_work'.tr(),
     rotation: 90,
   ),
+  fSmzOrGph: LmColumn(
+    name: 'smz_or_gph'.tr(),
+    rotation: 90,
+    bgColor: pink,
+  ),
   fFixed4000Until: LmColumn(
     name: 'fixed_at_4000_until'.tr(),
     rotation: 90,
@@ -167,6 +172,10 @@ final Map<int, LmColumn> columnsED = <int, LmColumn>{
   ),
   edStartDateOfWork: LmColumn(
     name: 'start_date_of_work'.tr(),
+    bgColor: blue01,
+  ),
+  edSmzOrGph: LmColumn(
+    name: 'smz_or_gph'.tr(),
     bgColor: blue01,
   ),
 };

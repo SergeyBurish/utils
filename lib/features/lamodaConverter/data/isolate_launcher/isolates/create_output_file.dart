@@ -334,6 +334,10 @@ void _fillOutPeepsRow({
       colInd: edStartDateOfWork, 
       rowInd: indexOflogin + edStartRow);
 
+    final String smzOrGphIndexOnEmployeeDetails = stringIndex(
+      colInd: edSmzOrGph, 
+      rowInd: indexOflogin + edStartRow);
+
     // формула: Ф.И.О.
     sheet.updateCell(CellIndex.indexByColumnRow(
         columnIndex: fFullName,
@@ -352,6 +356,15 @@ void _fillOutPeepsRow({
         rowIndex: row),
         FormulaCellValue('\'$employeeDetails\'!$startDateOfWorkIndexOnEmployeeDetails'),
         cellStyle: CellStyle(numberFormat: NumFormat.custom(formatCode: dateFormat)),
+    );
+    // формула: СМЗ или ГПХ.
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: fSmzOrGph,
+        rowIndex: row),
+        FormulaCellValue('\'$employeeDetails\'!$smzOrGphIndexOnEmployeeDetails'),
+        cellStyle: CellStyle(
+          backgroundColorHex: ExcelColor.fromHexString(pink),
+        ),
     );
   }  
 

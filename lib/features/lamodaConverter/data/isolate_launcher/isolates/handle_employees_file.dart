@@ -37,10 +37,13 @@ String isolHandleEmployeesFile(String handleExcelJson) {
       final Data cell = sheet.cell(CellIndex.indexByColumnRow(columnIndex: edStartDateOfWork, rowIndex: row));
       final DateTime? dateTime = tryParseDateTimeFromCell(cell.value);
 
+      final String? sSmzOrGph = getTextCellValue(sheet, edSmzOrGph, row);
+
       lamodaEmployees[login!] = EmployeeDetails(
         fullName: fullName ?? '', 
         status: status ?? '', 
-        startDateOfWork: dateTime
+        startDateOfWork: dateTime,
+        smzOrGph: sSmzOrGph ?? '',
       );
     }
 

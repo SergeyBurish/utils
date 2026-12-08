@@ -4,6 +4,7 @@ import 'package:excel_plus/excel_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:isolate_manager/isolate_manager.dart';
 
+import '../../../domain/entity/amount_price.dart';
 import '../../../domain/entity/lamoda_entity.dart';
 import '../../../domain/entity/shift.dart';
 import '../../../domain/entity/shift_time.dart';
@@ -111,6 +112,7 @@ String isolCreateOutputFile(String createOutputJson) {
   }
 }
 
+// ------------------------- SheetFromDate -------------------------
 void _fillOutSheetFromDate({
   required Sheet sheet,
   required LamodaEntity lamodaEntity,
@@ -261,7 +263,7 @@ void _fillOutSheetFromDate({
         final String login = workerShift.key;
         final int indexOflogin = logins.indexOf(login);
 
-        _formRow(
+        _fillOutPeepsRow(
           sheet: sheet,
           row: row++,
           shiftTime: shiftTime,
@@ -284,7 +286,7 @@ void _fillOutSheetFromDate({
   sheet.freezePanes(rows: startPeepsRow, columns: fIncreasedRate + 1);
 }
 
-void _formRow({
+void _fillOutPeepsRow({
   required Sheet sheet,
   required int row,
   required ShiftTime shiftTime,
@@ -580,15 +582,18 @@ String _accruedPerShiftFormula({
 bool _isSameDay(DateTime a, DateTime b) => 
   a.year == b.year && a.month == b.month && a.day == b.day;
 
+
+// ------------------------- SheetPenalties -------------------------
+
 void _fillOutSheetPenalties({
   required Sheet sheet,
   required LamodaPenalties lamodaPenalties,
   required Map<int, LmColumn> columns,
 }){
-  // примерно
+  // ширина столбцов примерно
   sheet.setColumnWidth(oPnDate, 35);
   sheet.setColumnWidth(oPnLogin, 25);
-  sheet.setColumnWidth(oPnType, 25);
+  sheet.setColumnWidth(oPnType, 50);
   sheet.setColumnWidth(oPnCost, 25);
   sheet.setColumnWidth(oPnTotal, 20);
   sheet.setColumnWidth(oPnWithheld, 20);
@@ -604,4 +609,108 @@ void _fillOutSheetPenalties({
       ),
     );
   }
+
+  final List<ShiftTime> dates = lamodaPenalties.keys.toList();
+  dates.sort();
+
+  int row = oPnStartRow;
+
+  // строки штрафов (дата, логин, вид итд)
+  for (final ShiftTime shiftTime in dates) {
+    final WorkerPenalties? workerPenalties = lamodaPenalties[shiftTime];
+    if (workerPenalties != null) {
+      final List<String> logins = workerPenalties.keys.toList();
+      logins.sort();
+
+      for (final String login in logins) {
+        final Penalties? penalties = workerPenalties[login];
+        if (penalties != null) {
+          final List<String> types = penalties.keys.toList();
+          types.sort();
+
+          for (final String type in types) {
+            final AmountPrice? amountPrice = penalties[type];
+            if (amountPrice != null) {
+              _fillOutPenaltiesRow(
+                sheet: sheet,
+                row: row++,
+                shiftTime: shiftTime,
+                login: login,
+                type: type,
+                amountPrice: amountPrice,
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+void _fillOutPenaltiesRow({
+  required Sheet sheet,
+  required int row,
+  required ShiftTime shiftTime,
+  required String login,
+  required String type,
+  required AmountPrice amountPrice,
+}) {
+  // дата
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnDate,
+      rowIndex: row), 
+    DateCellValue.fromDateTime(shiftTime.date),
+    cellStyle: CellStyle(numberFormat: NumFormat.custom(formatCode: dateFormat2)),
+  );
+
+  // логин
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnLogin,
+      rowIndex: row), 
+    TextCellValue(login),
+  );
+
+  // вид
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnType,
+      rowIndex: row), 
+    TextCellValue(type),
+  );
+
+  // кол-во
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnQuantity,
+      rowIndex: row), 
+    IntCellValue(amountPrice.amount),
+  );
+
+  // стоимость
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnCost,
+      rowIndex: row), 
+    DoubleCellValue(amountPrice.price ?? 0),
+    cellStyle: CellStyle(
+      backgroundColorHex: ExcelColor.fromHexString(green02),
+    ),
+  );
+
+  final String amountIndex = stringIndex(
+    colInd: oPnQuantity, 
+    rowInd: row,
+  );
+
+  final String priceIndex = stringIndex(
+    colInd: oPnCost, 
+    rowInd: row,
+  );
+
+  // итого
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnTotal,
+      rowIndex: row), 
+    FormulaCellValue('$amountIndex*$priceIndex'),
+    cellStyle: CellStyle(
+      backgroundColorHex: ExcelColor.fromHexString(green02),
+    ),
+  );
 }

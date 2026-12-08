@@ -31,9 +31,10 @@ const int fFullName = 2;
 const int fLogin = 3;
 const int fStatus = 4;
 const int fStartDateColumn = 5;
-const int fFixed4000Until = 6;
-const int fIncreasedRate = 7;
-const int fStartWorks = 8;
+const int fSmzOrGph = 6;
+const int fFixed4000Until = 7;
+const int fIncreasedRate = 8;
+const int fStartWorks = 9;
 // offsets after workNames
 const int fTotalNumberPeeps = 0;
 const int fPeepsWithoutNtt = 1;
@@ -67,7 +68,8 @@ const int edLogin = 0;
 const int edFullName = 1;
 const int edStatus = 2;
 const int edStartDateOfWork = 3;
-const int edNotFilledIn = 4;
+const int edSmzOrGph = 4;
+const int edNotFilledIn = 5;
 // - rows
 const int edHeaderRow = 0;
 const int edStartRow = 1;
@@ -102,12 +104,60 @@ const int mistAamount = 12;
 const int mistStartRow = 1;
 
 
-// -- penalties sheet
+// -- (in) penalties sheet
 // - columns
-const int penDescription = 1;
-const int penPrice = 2;
+const int iPnDescription = 1;
+const int iPnPrice = 2;
 // - rows
-const int penStartRow = 0;
+const int iPnStartRow = 0;
+
+
+// -- (out) penalties sheet
+// - columns
+const int oPnDate = 0;
+const int oPnLogin = 1;
+const int oPnType = 2;
+const int oPnQuantity = 3;
+const int oPnCost = 4;
+const int oPnTotal = 5;
+const int oPnWithheld = 6;
+// - rows
+const int oPnHeaderRow = 0;
+const int oPnStartRow = 1;
+
+
+// -- penalties from company sheet
+// - columns
+const int pfcDate = 0;
+const int pfcSurname = 1;
+const int pfcAmount = 2;
+const int pfcNote = 3;
+const int pfcDateOfRemoval = 4;
+// - rows
+const int pfcHeaderRow = 0;
+
+
+// -- advances sheet
+// - columns
+const int adDate = 0;
+const int adSurname = 1;
+const int adAmount = 2;
+const int adRecipient = 3;
+const int adRemainder = 4;
+const int adWithdrawn = 5;
+const int adRegistry = 6;
+// - rows
+const int adHeaderRow = 0;
+
+
+// -- expenses sheet
+// - columns
+const int exTypeOfExpense = 0;
+const int exAmount = 1;
+const int exPaymentMethod = 2;
+// - rows
+const int exMonthRow = 0;
+const int exHeaderRow = 1;
 
 
 const String dateFormat = 'dd/MM/yy';

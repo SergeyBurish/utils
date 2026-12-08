@@ -14,6 +14,11 @@ CreateOutputStrings _$CreateOutputStringsFromJson(Map<String, dynamic> json) =>
       night: json['night'] as String,
       basicTariffs: json['basicTariffs'] as String,
       employeeDetails: json['employeeDetails'] as String,
+      penalties: json['penalties'] as String,
+      penaltiesFromComp: json['penaltiesFromComp'] as String,
+      advances: json['advances'] as String,
+      expenses: json['expenses'] as String,
+      notFilledIn: json['notFilledIn'] as String,
       tariffs: json['tariffs'] as String,
       coeffWages: json['coeffWages'] as String,
       coeffWages2months: json['coeffWages2months'] as String,
@@ -23,7 +28,6 @@ CreateOutputStrings _$CreateOutputStringsFromJson(Map<String, dynamic> json) =>
       tariffWages: json['tariffWages'] as String,
       tariffWages2months: json['tariffWages2months'] as String,
       shouldBeDateHere: json['shouldBeDateHere'] as String,
-      notFilledIn: json['notFilledIn'] as String,
     );
 
 Map<String, dynamic> _$CreateOutputStringsToJson(
@@ -44,5 +48,9 @@ Map<String, dynamic> _$CreateOutputStringsToJson(
   'night': instance.night,
   'basicTariffs': instance.basicTariffs,
   'employeeDetails': instance.employeeDetails,
+  'penalties': instance.penalties,
+  'penaltiesFromComp': instance.penaltiesFromComp,
+  'advances': instance.advances,
+  'expenses': instance.expenses,
   'notFilledIn': instance.notFilledIn,
 };

@@ -24,13 +24,13 @@ String isolHandlePenaltiesFile(String handleExcelJson) {
     final Sheet sheet = excel[firstSheetName];
 
     final PenaltiesDto penalties = <String, AmountPriceDto>{};
-    for (int row = penStartRow; ; row++) {
-      final String? description = getTextCellValue(sheet, penDescription, row);
+    for (int row = iPnStartRow; ; row++) {
+      final String? description = getTextCellValue(sheet, iPnDescription, row);
       if (description?.isEmpty ?? true) {
         break;
       }
 
-      final double? price = getDoubleCellValue(sheet, penPrice, row);
+      final double? price = getDoubleCellValue(sheet, iPnPrice, row);
       if (price == null) {
         break;
       }

@@ -30,6 +30,11 @@ final Map<int, LmColumn> columnsFD1 = <int, LmColumn>{
     name: 'start_date_of_work'.tr(),
     rotation: 90,
   ),
+  fSmzOrGph: LmColumn(
+    name: 'smz_or_gph'.tr(),
+    rotation: 90,
+    bgColor: pink,
+  ),
   fFixed4000Until: LmColumn(
     name: 'fixed_at_4000_until'.tr(),
     rotation: 90,
@@ -168,5 +173,88 @@ final Map<int, LmColumn> columnsED = <int, LmColumn>{
   edStartDateOfWork: LmColumn(
     name: 'start_date_of_work'.tr(),
     bgColor: blue01,
+  ),
+  edSmzOrGph: LmColumn(
+    name: 'smz_or_gph'.tr(),
+    bgColor: blue01,
+  ),
+};
+
+// SheetPenalties (out)
+final Map<int, LmColumn> columnsPN = <int, LmColumn>{
+  oPnDate: LmColumn(
+    name: 'date_of_violation'.tr(),
+  ),
+  oPnLogin: LmColumn(
+    name: 'login_violator'.tr(),
+  ),
+  oPnType: LmColumn(
+    name: 'type_of_violation'.tr(),
+  ),
+  oPnQuantity: LmColumn(
+    name: 'quantity'.tr(),
+  ),
+  oPnCost: LmColumn(
+    name: 'cost_of_violation'.tr(),
+  ),
+  oPnTotal: LmColumn(
+    name: 'total_amount'.tr(),
+  ),
+  oPnWithheld: LmColumn(
+    name: 'withheld'.tr(),
+  ),
+};
+
+final Map<int, LmColumn> columnsPFC = <int, LmColumn>{
+  pfcDate: LmColumn(
+    name: 'date'.tr(),
+  ),
+  pfcSurname: LmColumn(
+    name: 'surname'.tr(),
+  ),
+  pfcAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  pfcNote: LmColumn(
+    name: 'note'.tr(),
+  ),
+  pfcDateOfRemoval: LmColumn(
+    name: 'date_of_removal'.tr(),
+  ),
+};
+
+final Map<int, LmColumn> columnsAD = <int, LmColumn>{
+  adDate: LmColumn(
+    name: 'date'.tr(),
+  ),
+  adSurname: LmColumn(
+    name: 'surname'.tr(),
+  ),
+  adAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  adRecipient: LmColumn(
+    name: 'recipient'.tr(),
+  ),
+  adRemainder: LmColumn(
+    name: 'remainder'.tr(),
+  ),
+  adWithdrawn: LmColumn(
+    name: 'withdrawn'.tr(),
+  ),
+  adRegistry: LmColumn(
+    name: 'registry'.tr(),
+  ),
+};
+
+final Map<int, LmColumn> columnsEX = <int, LmColumn>{
+  exTypeOfExpense: LmColumn(
+    name: 'type_of_expense'.tr(),
+  ),
+  exAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  exPaymentMethod: LmColumn(
+    name: 'payment_method'.tr(),
   ),
 };

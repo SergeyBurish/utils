@@ -14,6 +14,12 @@ void fillOutSheetEmployeeDetails(
 ){
   final List<String> logins = lamodaEmployees.keys.toList();
   logins.sort();
+
+  // ширина столбцов примерно
+  sheet.setColumnWidth(edFullName, 25);
+  sheet.setColumnWidth(edStartDateOfWork, 25);
+  sheet.setColumnWidth(edSmzOrGph, 20);
+
   // заголовок
   for(final MapEntry<int, LmColumn> el in columns.entries){
     sheet.updateCell(CellIndex.indexByColumnRow(

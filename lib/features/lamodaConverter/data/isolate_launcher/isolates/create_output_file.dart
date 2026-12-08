@@ -4,6 +4,7 @@ import 'package:excel_plus/excel_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:isolate_manager/isolate_manager.dart';
 
+import '../../../domain/entity/amount_price.dart';
 import '../../../domain/entity/lamoda_entity.dart';
 import '../../../domain/entity/shift.dart';
 import '../../../domain/entity/shift_time.dart';
@@ -28,6 +29,10 @@ String isolCreateOutputFile(String createOutputJson) {
   final Map<int, LmColumn> columnsFD1 = createOutputDto.columnsFD1;
   final Map<int, LmColumn> columnsFD2 = createOutputDto.columnsFD2;
   final Map<int, LmColumn> columnsED = createOutputDto.columnsED;
+  final Map<int, LmColumn> columnsPN = createOutputDto.columnsPN;
+  final Map<int, LmColumn> columnsPFC = createOutputDto.columnsPFC;
+  final Map<int, LmColumn> columnsAD = createOutputDto.columnsAD;
+  final Map<int, LmColumn> columnsEX = createOutputDto.columnsEX;
   final CreateOutputStrings strings = createOutputDto.createOutputStrings;
 
   final LamodaEntity lamodaEntity = lamodaEntityDto.toLamodaEntity();
@@ -63,6 +68,10 @@ String isolCreateOutputFile(String createOutputJson) {
     final Sheet sheetBT = getFirstNamedSheet(excel, strings.basicTariffs);
     final Sheet sheetFD = excel[fromDate];
     final Sheet sheetED = excel[strings.employeeDetails];
+    final Sheet sheetPN = excel[strings.penalties];
+    final Sheet sheetPFC = excel[strings.penaltiesFromComp];
+    final Sheet sheetAD = excel[strings.advances];
+    final Sheet sheetEX = excel[strings.expenses];
 
     fillOutTariffsSheet(
       sheet: sheetBT,
@@ -91,6 +100,16 @@ String isolCreateOutputFile(String createOutputJson) {
       strings.notFilledIn,
     );
 
+    _fillOutSheetPenalties(
+      sheet: sheetPN, 
+      lamodaPenalties: lamodaEntity.lamodaPenalties,
+      columns: columnsPN,
+    );
+
+    _fillOutSheetPenaltiesFC(sheet: sheetPFC, columns: columnsPFC);
+    _fillOutSheetAdvances(sheet: sheetAD, columns: columnsAD);
+    _fillOutSheetExpenses(sheet: sheetEX, columns: columnsEX);
+
     final List<int>? bytes = excel.encode();
 
     if (bytes != null) {
@@ -103,6 +122,7 @@ String isolCreateOutputFile(String createOutputJson) {
   }
 }
 
+// ------------------------- SheetFromDate -------------------------
 void _fillOutSheetFromDate({
   required Sheet sheet,
   required LamodaEntity lamodaEntity,
@@ -253,7 +273,7 @@ void _fillOutSheetFromDate({
         final String login = workerShift.key;
         final int indexOflogin = logins.indexOf(login);
 
-        _formRow(
+        _fillOutPeepsRow(
           sheet: sheet,
           row: row++,
           shiftTime: shiftTime,
@@ -276,7 +296,7 @@ void _fillOutSheetFromDate({
   sheet.freezePanes(rows: startPeepsRow, columns: fIncreasedRate + 1);
 }
 
-void _formRow({
+void _fillOutPeepsRow({
   required Sheet sheet,
   required int row,
   required ShiftTime shiftTime,
@@ -324,6 +344,10 @@ void _formRow({
       colInd: edStartDateOfWork, 
       rowInd: indexOflogin + edStartRow);
 
+    final String smzOrGphIndexOnEmployeeDetails = stringIndex(
+      colInd: edSmzOrGph, 
+      rowInd: indexOflogin + edStartRow);
+
     // формула: Ф.И.О.
     sheet.updateCell(CellIndex.indexByColumnRow(
         columnIndex: fFullName,
@@ -342,6 +366,15 @@ void _formRow({
         rowIndex: row),
         FormulaCellValue('\'$employeeDetails\'!$startDateOfWorkIndexOnEmployeeDetails'),
         cellStyle: CellStyle(numberFormat: NumFormat.custom(formatCode: dateFormat)),
+    );
+    // формула: СМЗ или ГПХ.
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: fSmzOrGph,
+        rowIndex: row),
+        FormulaCellValue('\'$employeeDetails\'!$smzOrGphIndexOnEmployeeDetails'),
+        cellStyle: CellStyle(
+          backgroundColorHex: ExcelColor.fromHexString(pink),
+        ),
     );
   }  
 
@@ -569,20 +602,199 @@ String _accruedPerShiftFormula({
   return list.join('+');
 }
 
-// double? _getPenalty(ShiftTime shiftTime, String login, LamodaPenalties lamodaPenalties) {
-//   final WorkerPenalties? workerPenalties = lamodaPenalties[shiftTime];
-//   if (workerPenalties == null) return null;
-
-//   final Penalties? penalties = workerPenalties[login];
-//   if (penalties == null) return null;
-
-//   double penalty = 0;
-//   for (final AmountPrice amountPrice in penalties.values) {
-//     penalty += amountPrice.amount * (amountPrice.price ?? 0);
-//   }
-
-//   return penalty > 0 ? penalty : null;
-// }
-
 bool _isSameDay(DateTime a, DateTime b) => 
   a.year == b.year && a.month == b.month && a.day == b.day;
+
+
+// ------------------------- SheetPenalties -------------------------
+
+void _fillOutSheetPenalties({
+  required Sheet sheet,
+  required LamodaPenalties lamodaPenalties,
+  required Map<int, LmColumn> columns,
+}){
+  // ширина столбцов примерно
+  sheet.setColumnWidth(oPnDate, 35);
+  sheet.setColumnWidth(oPnLogin, 25);
+  sheet.setColumnWidth(oPnType, 50);
+  sheet.setColumnWidth(oPnCost, 25);
+  sheet.setColumnWidth(oPnTotal, 20);
+  sheet.setColumnWidth(oPnWithheld, 20);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: oPnHeaderRow), 
+      TextCellValue(el.value.name),
+      cellStyle: CellStyle(
+        textWrapping: TextWrapping.WrapText,
+      ),
+    );
+  }
+
+  final List<ShiftTime> dates = lamodaPenalties.keys.toList();
+  dates.sort();
+
+  int row = oPnStartRow;
+
+  // строки штрафов (дата, логин, вид итд)
+  for (final ShiftTime shiftTime in dates) {
+    final WorkerPenalties? workerPenalties = lamodaPenalties[shiftTime];
+    if (workerPenalties != null) {
+      final List<String> logins = workerPenalties.keys.toList();
+      logins.sort();
+
+      for (final String login in logins) {
+        final Penalties? penalties = workerPenalties[login];
+        if (penalties != null) {
+          final List<String> types = penalties.keys.toList();
+          types.sort();
+
+          for (final String type in types) {
+            final AmountPrice? amountPrice = penalties[type];
+            if (amountPrice != null) {
+              _fillOutPenaltiesRow(
+                sheet: sheet,
+                row: row++,
+                shiftTime: shiftTime,
+                login: login,
+                type: type,
+                amountPrice: amountPrice,
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+void _fillOutPenaltiesRow({
+  required Sheet sheet,
+  required int row,
+  required ShiftTime shiftTime,
+  required String login,
+  required String type,
+  required AmountPrice amountPrice,
+}) {
+  // дата
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnDate,
+      rowIndex: row), 
+    DateCellValue.fromDateTime(shiftTime.date),
+    cellStyle: CellStyle(numberFormat: NumFormat.custom(formatCode: dateFormat2)),
+  );
+
+  // логин
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnLogin,
+      rowIndex: row), 
+    TextCellValue(login),
+  );
+
+  // вид
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnType,
+      rowIndex: row), 
+    TextCellValue(type),
+  );
+
+  // кол-во
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnQuantity,
+      rowIndex: row), 
+    IntCellValue(amountPrice.amount),
+  );
+
+  // стоимость
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnCost,
+      rowIndex: row), 
+    DoubleCellValue(amountPrice.price ?? 0),
+    cellStyle: CellStyle(
+      backgroundColorHex: ExcelColor.fromHexString(green02),
+    ),
+  );
+
+  final String amountIndex = stringIndex(
+    colInd: oPnQuantity, 
+    rowInd: row,
+  );
+
+  final String priceIndex = stringIndex(
+    colInd: oPnCost, 
+    rowInd: row,
+  );
+
+  // итого
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: oPnTotal,
+      rowIndex: row), 
+    FormulaCellValue('$amountIndex*$priceIndex'),
+    cellStyle: CellStyle(
+      backgroundColorHex: ExcelColor.fromHexString(green02),
+    ),
+  );
+}
+
+// ------------------------- SheetPenaltiesFromComp -------------------------
+
+void _fillOutSheetPenaltiesFC({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(pfcSurname, 25);
+  sheet.setColumnWidth(pfcNote, 35);
+  sheet.setColumnWidth(pfcDateOfRemoval, 20);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: pfcHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
+}
+
+// ------------------------- SheetAdvances -------------------------
+
+void _fillOutSheetAdvances({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(adSurname, 25);
+  sheet.setColumnWidth(adRecipient, 25);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: adHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
+}
+
+// ------------------------- SheetExpenses -------------------------
+
+void _fillOutSheetExpenses({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(exTypeOfExpense, 25);
+  sheet.setColumnWidth(exPaymentMethod, 25);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: exHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
+}

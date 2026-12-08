@@ -30,6 +30,9 @@ String isolCreateOutputFile(String createOutputJson) {
   final Map<int, LmColumn> columnsFD2 = createOutputDto.columnsFD2;
   final Map<int, LmColumn> columnsED = createOutputDto.columnsED;
   final Map<int, LmColumn> columnsPN = createOutputDto.columnsPN;
+  final Map<int, LmColumn> columnsPFC = createOutputDto.columnsPFC;
+  final Map<int, LmColumn> columnsAD = createOutputDto.columnsAD;
+  final Map<int, LmColumn> columnsEX = createOutputDto.columnsEX;
   final CreateOutputStrings strings = createOutputDto.createOutputStrings;
 
   final LamodaEntity lamodaEntity = lamodaEntityDto.toLamodaEntity();
@@ -66,6 +69,9 @@ String isolCreateOutputFile(String createOutputJson) {
     final Sheet sheetFD = excel[fromDate];
     final Sheet sheetED = excel[strings.employeeDetails];
     final Sheet sheetPN = excel[strings.penalties];
+    final Sheet sheetPFC = excel[strings.penaltiesFromComp];
+    final Sheet sheetAD = excel[strings.advances];
+    final Sheet sheetEX = excel[strings.expenses];
 
     fillOutTariffsSheet(
       sheet: sheetBT,
@@ -99,6 +105,10 @@ String isolCreateOutputFile(String createOutputJson) {
       lamodaPenalties: lamodaEntity.lamodaPenalties,
       columns: columnsPN,
     );
+
+    _fillOutSheetPenaltiesFC(sheet: sheetPFC, columns: columnsPFC);
+    _fillOutSheetAdvances(sheet: sheetAD, columns: columnsAD);
+    _fillOutSheetExpenses(sheet: sheetEX, columns: columnsEX);
 
     final List<int>? bytes = excel.encode();
 
@@ -726,4 +736,65 @@ void _fillOutPenaltiesRow({
       backgroundColorHex: ExcelColor.fromHexString(green02),
     ),
   );
+}
+
+// ------------------------- SheetPenaltiesFromComp -------------------------
+
+void _fillOutSheetPenaltiesFC({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(pfcSurname, 25);
+  sheet.setColumnWidth(pfcNote, 35);
+  sheet.setColumnWidth(pfcDateOfRemoval, 20);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: pfcHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
+}
+
+// ------------------------- SheetAdvances -------------------------
+
+void _fillOutSheetAdvances({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(adSurname, 25);
+  sheet.setColumnWidth(adRecipient, 25);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: adHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
+}
+
+// ------------------------- SheetExpenses -------------------------
+
+void _fillOutSheetExpenses({
+  required Sheet sheet,
+  required Map<int, LmColumn> columns,
+}) {
+  // ширина столбцов примерно
+  sheet.setColumnWidth(exTypeOfExpense, 25);
+  sheet.setColumnWidth(exPaymentMethod, 25);
+
+  // заголовок
+  for(final MapEntry<int, LmColumn> el in columns.entries){
+    sheet.updateCell(CellIndex.indexByColumnRow(
+        columnIndex: el.key,
+        rowIndex: exHeaderRow), 
+      TextCellValue(el.value.name),
+    );
+  }
 }

@@ -13,6 +13,9 @@ class CreateOutputStrings extends CreateTariffsStrings {
   final String basicTariffs;
   final String employeeDetails;
   final String penalties;
+  final String penaltiesFromComp;
+  final String advances;
+  final String expenses;
   final String notFilledIn;
 
   CreateOutputStrings({
@@ -23,6 +26,9 @@ class CreateOutputStrings extends CreateTariffsStrings {
     required this.basicTariffs,
     required this.employeeDetails,
     required this.penalties,
+    required this.penaltiesFromComp,
+    required this.advances,
+    required this.expenses,
     required this.notFilledIn,
     required super.tariffs,
     required super.coeffWages,

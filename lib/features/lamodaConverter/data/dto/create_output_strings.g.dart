@@ -15,6 +15,9 @@ CreateOutputStrings _$CreateOutputStringsFromJson(Map<String, dynamic> json) =>
       basicTariffs: json['basicTariffs'] as String,
       employeeDetails: json['employeeDetails'] as String,
       penalties: json['penalties'] as String,
+      penaltiesFromComp: json['penaltiesFromComp'] as String,
+      advances: json['advances'] as String,
+      expenses: json['expenses'] as String,
       notFilledIn: json['notFilledIn'] as String,
       tariffs: json['tariffs'] as String,
       coeffWages: json['coeffWages'] as String,
@@ -46,5 +49,8 @@ Map<String, dynamic> _$CreateOutputStringsToJson(
   'basicTariffs': instance.basicTariffs,
   'employeeDetails': instance.employeeDetails,
   'penalties': instance.penalties,
+  'penaltiesFromComp': instance.penaltiesFromComp,
+  'advances': instance.advances,
+  'expenses': instance.expenses,
   'notFilledIn': instance.notFilledIn,
 };

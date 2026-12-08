@@ -126,6 +126,40 @@ const int oPnHeaderRow = 0;
 const int oPnStartRow = 1;
 
 
+// -- penalties from company sheet
+// - columns
+const int pfcDate = 0;
+const int pfcSurname = 1;
+const int pfcAmount = 2;
+const int pfcNote = 3;
+const int pfcDateOfRemoval = 4;
+// - rows
+const int pfcHeaderRow = 0;
+
+
+// -- advances sheet
+// - columns
+const int adDate = 0;
+const int adSurname = 1;
+const int adAmount = 2;
+const int adRecipient = 3;
+const int adRemainder = 4;
+const int adWithdrawn = 5;
+const int adRegistry = 6;
+// - rows
+const int adHeaderRow = 0;
+
+
+// -- expenses sheet
+// - columns
+const int exTypeOfExpense = 0;
+const int exAmount = 1;
+const int exPaymentMethod = 2;
+// - rows
+const int exMonthRow = 0;
+const int exHeaderRow = 1;
+
+
 const String dateFormat = 'dd/MM/yy';
 const String dateFormat2 = 'dd.MM.yyyy';
 

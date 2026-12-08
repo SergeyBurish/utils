@@ -15,6 +15,9 @@ class CreateOutputDto {
   final Map<int, LmColumn> columnsFD2;
   final Map<int, LmColumn> columnsED;
   final Map<int, LmColumn> columnsPN;
+  final Map<int, LmColumn> columnsPFC;
+  final Map<int, LmColumn> columnsAD;
+  final Map<int, LmColumn> columnsEX;
   final CreateOutputStrings createOutputStrings;
 
   CreateOutputDto({
@@ -24,6 +27,9 @@ class CreateOutputDto {
     required this.columnsFD2,
     required this.columnsED,
     required this.columnsPN,
+    required this.columnsPFC,
+    required this.columnsAD,
+    required this.columnsEX,
     required this.createOutputStrings,
   });
 

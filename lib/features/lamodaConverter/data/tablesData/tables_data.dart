@@ -204,3 +204,57 @@ final Map<int, LmColumn> columnsPN = <int, LmColumn>{
     name: 'withheld'.tr(),
   ),
 };
+
+final Map<int, LmColumn> columnsPFC = <int, LmColumn>{
+  pfcDate: LmColumn(
+    name: 'date'.tr(),
+  ),
+  pfcSurname: LmColumn(
+    name: 'surname'.tr(),
+  ),
+  pfcAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  pfcNote: LmColumn(
+    name: 'note'.tr(),
+  ),
+  pfcDateOfRemoval: LmColumn(
+    name: 'date_of_removal'.tr(),
+  ),
+};
+
+final Map<int, LmColumn> columnsAD = <int, LmColumn>{
+  adDate: LmColumn(
+    name: 'date'.tr(),
+  ),
+  adSurname: LmColumn(
+    name: 'surname'.tr(),
+  ),
+  adAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  adRecipient: LmColumn(
+    name: 'recipient'.tr(),
+  ),
+  adRemainder: LmColumn(
+    name: 'remainder'.tr(),
+  ),
+  adWithdrawn: LmColumn(
+    name: 'withdrawn'.tr(),
+  ),
+  adRegistry: LmColumn(
+    name: 'registry'.tr(),
+  ),
+};
+
+final Map<int, LmColumn> columnsEX = <int, LmColumn>{
+  exTypeOfExpense: LmColumn(
+    name: 'type_of_expense'.tr(),
+  ),
+  exAmount: LmColumn(
+    name: 'amount'.tr(),
+  ),
+  exPaymentMethod: LmColumn(
+    name: 'payment_method'.tr(),
+  ),
+};

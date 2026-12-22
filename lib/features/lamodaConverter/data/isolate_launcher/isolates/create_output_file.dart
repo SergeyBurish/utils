@@ -476,6 +476,13 @@ void _fillOutPeepsRow({
     rowInd: row,
   );
 
+  final String smzIndex = stringIndex(colInd: fSmzOrGph, rowInd: row);
+
+  final String totalPayableIndex = stringIndex(
+    colInd: fTotalPayable + startFormulaColumn, 
+    rowInd: row,
+  );
+
   // формула: Всего количество пиков
   sheet.updateCell(CellIndex.indexByColumnRow(
       columnIndex: fTotalNumberPeeps + startFormulaColumn,
@@ -543,12 +550,20 @@ void _fillOutPeepsRow({
     FormulaCellValue('IF($fixed4000For5DaysIndex>$basedOnPeepsIndex,$fixed4000For5DaysIndex,$basedOnPeepsIndex)+$forTrainingIndex+$foremanIndex'),
   );
 
-  // формула: Итого к выплате 
+  // формула: Итого к выплате ВСЕГО
   // Начислено всего - Удержано штрафов - Удержано проживание - Удержано обувь/одежда - Авансы + Начислено Verme + Доплаты
   sheet.updateCell(CellIndex.indexByColumnRow(
       columnIndex: fTotalPayable + startFormulaColumn,
       rowIndex: row),
     FormulaCellValue('$totalAccruedIndex-$finesDeductedIndex-$accommodationDeductedIndex-$footwearClothingDeductedIndex-$advancesIndex+$vermeAccruedIndex+$additionalPaymentsIndex'),
+  );
+
+  // формула: Итого к выплате с учётом налога
+  // если СМЗ то "Итого к выплате ВСЕГО"/0.94 иначе "Итого к выплате ВСЕГО"
+  sheet.updateCell(CellIndex.indexByColumnRow(
+      columnIndex: fTotalPayableIncludingTax + startFormulaColumn,
+      rowIndex: row),
+    FormulaCellValue('IF($smzIndex="СМЗ",$totalPayableIndex/0.94,$totalPayableIndex)'),
   );
 }
 

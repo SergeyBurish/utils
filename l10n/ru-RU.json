@@ -69,7 +69,8 @@
   "footwear_clothing_deducted": "Удержано обувь/одежда",
   "verme_accrued": "Начислено Verme",
   "additional_payments": "Доплаты",
-  "total_payable": "Итого к выплате",
+  "total_payable": "Итого к выплате ВСЕГО",
+  "total_payable_including_tax": "Итого к выплате с учётом налога",
   "payment_date": "Дата оплаты",
 
   "@_____________________EMPLOYEE_DETAILS_SHEET_____________________": {},

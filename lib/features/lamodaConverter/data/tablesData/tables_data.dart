@@ -139,6 +139,11 @@ final Map<int, LmColumn> columnsFD2 = <int, LmColumn>{
     rotation: 90,
     bgColor: green01,
   ),
+  fTotalPayableIncludingTax: LmColumn(
+    name: 'total_payable_including_tax'.tr(),
+    rotation: 90,
+    bgColor: green01,
+  ),
   fRecipient: LmColumn(
     name: 'recipient'.tr(),
     rotation: 90,

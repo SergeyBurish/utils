@@ -54,9 +54,10 @@ const int fAdvances = 14;
 const int fVermeAccrued = 15;
 const int fAdditionalPayments = 16;
 const int fTotalPayable = 17;
-const int fRecipient = 18;
-const int fRegistry = 19;
-const int fPaymentDate = 20;
+const int fTotalPayableIncludingTax = 18;
+const int fRecipient = 19;
+const int fRegistry = 20;
+const int fPaymentDate = 21;
 // - rows
 const int fHeaderRow = 0;
 const int fStartBidRow = 1;

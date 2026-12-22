@@ -4,7 +4,12 @@
   // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
-  
+    {
+      "name": "utils port",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--web-port", "20493"]
+    },
     {
       "name": "utils",
       "request": "launch",
